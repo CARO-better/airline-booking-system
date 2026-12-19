@@ -1,6 +1,7 @@
 const state = {
   trips: [],
   selectedTrip: null,
+  bookingKey: null,
   airlines: [],
   airports: new Map(),
 };
@@ -173,8 +174,10 @@ async function onSearch(event) {
 
 function openBooking(index) {
   state.selectedTrip = state.trips[index];
+  state.bookingKey = crypto.randomUUID();
   const trip = state.selectedTrip;
-  const passengerCount = Number($('#passengers').value);
+  const passengerCount = trip.passengers;
+  $('#booking-error').classList.add('hidden');
   $('#selected-trip').textContent =
     `${tripRoute(trip)} · ${tripAirlines(trip)} · 单人 ${moneyText(trip.pricePerPassenger)} × ${trip.passengers} 人`
     + ` = ${moneyText(trip.totalPrice)} · ${trip.pricingNote}`;
@@ -198,13 +201,16 @@ function openBooking(index) {
 async function submitBooking(event) {
   event.preventDefault();
   if (!state.selectedTrip) return;
+  const errorBox = $('#booking-error');
+  errorBox.classList.add('hidden');
   const passengers = [...document.querySelectorAll('.passenger-row')].map((row) => ({
     name: row.querySelector('.passenger-name').value.trim(),
     passportNumber: row.querySelector('.passenger-passport').value.trim(),
     seatPreference: row.querySelector('.passenger-seat').value,
   }));
   if (passengers.some((p) => !p.name || !p.passportNumber || !p.seatPreference)) {
-    showStatus('请完整填写每位乘客的姓名、护照号和座位偏好。', 'error');
+    errorBox.textContent = '请完整填写每位乘客的姓名、护照号和座位偏好。';
+    errorBox.classList.remove('hidden');
     return;
   }
   const submit = $('#submit-booking');
@@ -216,7 +222,7 @@ async function submitBooking(event) {
       body: JSON.stringify({
         trip: state.selectedTrip,
         passengers,
-        idempotencyKey: crypto.randomUUID(),
+        idempotencyKey: state.bookingKey,
       }),
     });
     bookingDialog.close();
@@ -225,7 +231,8 @@ async function submitBooking(event) {
     showStatus(`预订成功：${receipt.bookingReference}`, 'info');
     document.querySelector('.receipt-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
-    showStatus(`预订失败：${error.message}`, 'error');
+    errorBox.textContent = `预订未完成：${error.message}。请核对收据后再重试。`;
+    errorBox.classList.remove('hidden');
   } finally {
     submit.disabled = false;
     submit.textContent = '确认预订';
@@ -307,6 +314,13 @@ async function cancelBooking() {
 }
 
 $('#search-form').addEventListener('submit', onSearch);
+$('#search-form').addEventListener('change', () => {
+  state.trips = [];
+  state.selectedTrip = null;
+  results.className = 'results-empty';
+  results.innerHTML = '<p>查询条件已更改，请重新查询行程。</p>';
+  $('#result-summary').textContent = '等待重新查询';
+});
 $('#booking-form').addEventListener('submit', submitBooking);
 $('#close-dialog').addEventListener('click', () => bookingDialog.close());
 $('#cancel-dialog').addEventListener('click', () => bookingDialog.close());

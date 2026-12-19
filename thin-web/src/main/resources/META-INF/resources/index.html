@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>云翼机票 · Thin Web Client</title>
+  <meta name="theme-color" content="#eaf3ff">
+  <title>云翼机票 · 查找好行程</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,33 +14,33 @@
     <div class="brand-mark">云翼</div>
     <div>
       <h1>在线机票预订</h1>
-      <p>Three airlines · one journey</p>
+      <p>轻松找到合适的航班</p>
     </div>
   </div>
-  <div class="arch-badge">
+    <div class="arch-badge">
     <span class="dot"></span>
-    Thin Web Client · 业务逻辑位于服务端
+      本地演示 · 无真实出票
   </div>
 </header>
 
 <main class="shell">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">MULTI-AIRLINE ITINERARY</p>
-      <h2>一次搜索，串起三家航司</h2>
-      <p class="lead">自动校验中转时间、余座与同航司折扣。跨航司联程由服务端统一组合。</p>
+      <p class="eyebrow">轻松规划下一段旅程</p>
+      <h2>好行程，<br>从这里起飞。</h2>
+      <p class="lead">一次比较三家航司的直飞与中转航班，找到时间和价格都合适的选择。</p>
     </div>
     <div class="hero-metrics">
-      <div><strong>3</strong><span>航空公司</span></div>
-      <div><strong>1</strong><span>次预订</span></div>
-      <div><strong>0</strong><span>浏览器业务规则</span></div>
+      <div><strong>3</strong><span>家航司</span></div>
+      <div><strong>直飞</strong><span>省时省心</span></div>
+      <div><strong>中转</strong><span>灵活选择</span></div>
     </div>
   </section>
 
   <section class="panel search-panel">
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">SEARCH</p>
+        <p class="eyebrow">规划行程</p>
         <h3>查询行程</h3>
       </div>
       <p class="panel-note">演示航班日期：2026-11-15</p>
@@ -89,7 +90,7 @@
   <section class="panel results-panel">
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">RESULTS</p>
+        <p class="eyebrow">航班选择</p>
         <h3>可选行程</h3>
       </div>
       <p id="result-summary" class="panel-note">尚未查询</p>
@@ -103,8 +104,8 @@
   <section class="panel receipt-panel">
     <div class="panel-heading">
       <div>
-        <p class="eyebrow">RECEIPT & CANCELLATION</p>
-        <h3>取票与取消</h3>
+        <p class="eyebrow">预订管理</p>
+        <h3>查询与取消预订</h3>
       </div>
     </div>
     <div class="receipt-actions">
@@ -122,12 +123,13 @@
   <form method="dialog" id="booking-form">
     <div class="dialog-heading">
       <div>
-        <p class="eyebrow">BOOK</p>
+        <p class="eyebrow">确认行程</p>
         <h3>填写乘客与个人座位偏好</h3>
       </div>
       <button type="button" class="icon-button" id="close-dialog" aria-label="关闭">×</button>
     </div>
     <div id="selected-trip" class="selected-trip"></div>
+    <p id="booking-error" class="booking-error hidden" role="alert"></p>
     <div id="passenger-fields" class="passenger-fields"></div>
     <div class="dialog-actions">
       <button type="button" class="secondary-action" id="cancel-dialog">取消</button>
@@ -137,8 +139,8 @@
 </dialog>
 
 <footer>
-  <span>软件体系结构 · 第二部分团队实验</span>
-  <span>浏览器不包含联程、价格、折扣或预订协调规则</span>
+  <span>云翼机票 · 本地演示系统</span>
+  <span>航班与价格仅供演示</span>
 </footer>
 
 <script src="app.js"></script>

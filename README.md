@@ -5,6 +5,10 @@
 - **V1 Thin Web Client**：浏览器只做展示和输入，联程组合、中转、余座、折扣、预订与取消协调全部在 Central Server。
 - **V2 Java Thick Client**：Swing 桌面客户端执行联程组合和预订/取消协调，直接调用航司服务；Central Server 保留航司配置、公共数据、收据登记和审计边界。
 
+原始项目由 **WLYSZB** 完成初版设计与实现，来源为 [WLYSZB/airline-booking-system](https://github.com/WLYSZB/airline-booking-system)。本仓库保留初版 Git 历史，由 **CARO-better** 整理和维护改进版。
+
+改进版更新了网页布局、窄屏适配和预订弹窗。查询条件变化时清除旧报价，提交预订时核对行程人数与乘客资料数量。Windows 下可用项目根目录的启动脚本运行 H2 演示环境。
+
 当前交互支持：
 
 - 排序：价格优先、总时长优先、出发时间最早。
@@ -29,6 +33,10 @@
 - H2 演示模式：不需要外部数据库，每个进程使用独立 H2 数据库
 
 ## 2. 快速启动（H2 开发环境）
+
+**Windows**：安装 JDK 17+ 与 Maven 3.9+，将 `java` 和 `mvn` 加入 `PATH`，或设置 `JAVA_HOME` 与 `MAVEN_HOME`。双击 `START.cmd` 启动四个服务并打开网页，`DESKTOP.cmd` 启动 Swing 客户端，`STOP.cmd` 停止服务。修改源码后可先停止服务，再用 `BUILD.cmd` 重新打包。
+
+**Bash**：
 
 ```bash
 bash scripts/start-all.sh

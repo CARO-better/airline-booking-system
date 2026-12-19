@@ -135,6 +135,9 @@ public class BookingCoordinator {
         if (request.passengers() == null || request.passengers().isEmpty()) {
             throw new BookingException("至少需要一名乘客");
         }
+        if (request.passengers().size() != request.trip().passengers()) {
+            throw new BookingException("乘客人数与查询行程不一致，请重新查询");
+        }
         boolean invalidPassenger = request.passengers().stream()
                 .anyMatch(p -> p == null || blank(p.name()) || blank(p.passportNumber())
                         || p.seatPreference() == null || p.seatPreference() == SeatPreference.MIXED);
